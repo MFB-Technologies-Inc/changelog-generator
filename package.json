@@ -67,5 +67,11 @@
     "commander": "12.1.0",
     "json2md": "2.0.1",
     "semver": "7.6.3"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.1",
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
