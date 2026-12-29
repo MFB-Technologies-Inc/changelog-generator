@@ -5,7 +5,7 @@ import * as nodeAsyncFs from "node:fs/promises"
 import os from "os"
 import path from "path"
 
-import { readJson, writeJson } from "../fileSystem"
+import { readJson, writeJson } from "../fileSystem.js"
 
 describe(writeJson.name, () => {
   let tempDir: string

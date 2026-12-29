@@ -1,7 +1,7 @@
 // Copyright 2025 MFB Technologies, Inc.
 
-import { changeTypeEnum } from "../changeFile"
-import { isChangeLog, isChangeLogEntryComments } from "../changeLog.guards"
+import { changeTypeEnum } from "../changeFile.js"
+import { isChangeLog, isChangeLogEntryComments } from "../changeLog.guards.js"
 
 describe(isChangeLogEntryComments.name, () => {
   it("returns true for a valid changelog entry's comments", () => {
