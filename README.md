@@ -13,7 +13,7 @@ The general workflow of a developer would be something like,
 1. Create a pull requests and merge the changes. `ccg change --verify` can be run in CI/CD to verify that a change file has been generated.
 1. When publishing the package, run `ccg publish` to bump the package.json version and update the changelog file with all of the change files.
 
-Change files contain date/time, a short description of the change and an associated version bump for the change (i.e. major, minor, patch, or none).
+Each change file contains a short description and a version bump (major, minor, patch, or none).
 
 ```text
 Usage: ccg [options] [command]
@@ -38,6 +38,15 @@ Options:
   -v, --verify    Verify the change file has been generated and is valid.
   -h, --help      display help for command
 ```
+
+`ccg change` names files using the branch and a zero-padded UTC timestamp.
+For example, on branch `fix/login` at 15:27:58 UTC on November 17, 2026, it creates
+`changes/fix-login_2026-11-17-15-27-58.json`.
+
+Months now run from `01` (January) to `12` (December). After upgrading, you can
+remove any workaround for zero-based months when generating new files.
+`ccg change --verify` and `ccg publish` accept old and new filenames together.
+You don't need to rename existing files.
 
 ### publish
 
