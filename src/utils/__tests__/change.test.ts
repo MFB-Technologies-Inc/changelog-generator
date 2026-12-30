@@ -1,7 +1,7 @@
 // Copyright 2024 MFB Technologies, Inc.
 
-import { changeTypeEnum } from "../../types/changeFile"
-import { getDefaultChange } from "../change"
+import { changeTypeEnum } from "../../types/changeFile.js"
+import { getDefaultChange } from "../change.js"
 
 describe(getDefaultChange.name, () => {
   it("returns the comment as an empty string", () => {

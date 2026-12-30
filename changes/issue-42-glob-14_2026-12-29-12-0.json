@@ -1,0 +1,9 @@
+{
+  "changes": [
+    {
+      "packageName": "@mfbtech/changelog-generator",
+      "comment": "Upgrade dev-only jest to 30, replacing the deprecated glob 7 with glob 14 (override ^14.0.6), and raise the minimatch overrides to ^11.0.25 to clear GHSA-p9q2-3w37-w9wr.",
+      "type": "NONE"
+    }
+  ]
+}
