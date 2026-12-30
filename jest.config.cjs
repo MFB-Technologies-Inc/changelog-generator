@@ -11,7 +11,9 @@ module.exports = {
   collectCoverageFrom: ["<rootDir>/src/**"],
   testMatch: ["<rootDir>/src/**/*.(spec|test).ts?(x)"],
   transform: {
-    ...createDefaultEsmPreset().transform
+    ...createDefaultEsmPreset({
+      diagnostics: { ignoreCodes: [6059, 18002, 18003, 151002] }
+    }).transform
   },
   moduleNameMapper: {
     "^(\\.\\.?\\/.+)\\.jsx?$": "$1"
