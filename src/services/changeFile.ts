@@ -46,11 +46,7 @@ export async function getAllLocalChangeFilePaths(args: {
   )
 }
 
-/*
- * The change files will be generated in a `changes/` directory with `[branch name]_[date/time]`,
- * where the branch name uses numbers, letters and "-"s as separators and an example of the
- * date/time format is "yyyy-mm-dd-hh-mm". This directory and its contents needs to be tracked.
- */
+/** Saves a change as `changes/<branch>_YYYY-MM-DD-HH-mm-ss.json` using UTC. */
 export async function saveChangeFile(args: {
   projectRootDir: string
   currentBranchName: string
@@ -86,8 +82,7 @@ export function isLocalChangeFile(changedFilePath: string) {
 }
 
 function getFormattedChangeFileDateTimeStamp(): string {
-  const nowUtc = new Date()
-  return `${nowUtc.getFullYear()}-${nowUtc.getMonth()}-${nowUtc.getDate()}-${nowUtc.getHours()}-${nowUtc.getMinutes()}-${nowUtc.getSeconds()}`
+  return new Date().toISOString().slice(0, 19).replace(/[T:]/g, "-")
 }
 
 function getFormattedChangeFileBranchName(branchName: string): string {

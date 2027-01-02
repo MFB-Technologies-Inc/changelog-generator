@@ -25,17 +25,14 @@ import {
 /**
  * Checks for changes from "HEAD" to remote "main" branch. If changes exist and a change file
  * doesn't exist then the user will be prompted with a series of questions about what kind of change
- * is being made to generate a change file in the format of <branch name>-<timestamp>.json. If no
- * changes are detected then nothing happens.
+ * is being made to generate a change file. If no changes are detected then nothing happens.
  *
  * If a change file already exists then the user will be shown the existing change comments from
  * each change file and they will be prompted to append to the existing comments or do nothing.
  * Appending to the existing comments will prompt the user with a series of questions and generate a
  * new (additional) change file in the respective format.
  *
- * The change files will be generated in a `changes/` directory with `[branch name]_[date/time]`,
- * where the branch name uses numbers, letters and "-"s as separators and an example of the
- * date/time format is "yyyy-mm-dd-hh-mm". This directory and its contents needs to be tracked.
+ * Track the files that {@link saveChangeFile} creates in `changes/` in version control.
  *
  * If the user does not specify a message for the change file then a default change file will be
  * created.

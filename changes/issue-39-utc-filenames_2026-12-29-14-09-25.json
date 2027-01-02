@@ -1,0 +1,9 @@
+{
+  "changes": [
+    {
+      "packageName": "@mfbtech/changelog-generator",
+      "comment": "New change filenames use zero-padded UTC timestamps with months 01 through 12. Existing files do not need to be renamed.",
+      "type": "PATCH"
+    }
+  ]
+}
